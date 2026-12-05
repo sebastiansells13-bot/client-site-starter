@@ -11,6 +11,7 @@ Keep it up to date as the site diverges from the template.
    - [TESTING.md](documentation/TESTING.md) for the checks and how to extend them
    - [CMS-GUIDE.md](documentation/CMS-GUIDE.md) when changing content or CMS fields
      (the schema is `.pages.yml`)
+   - [DESIGN.md](documentation/DESIGN.md) when changing colors, fonts, imagery, or layout
    - [CONTRIBUTING.md](CONTRIBUTING.md) for branches, PRs and documentation placement
 2. Check `git status` and leave unrelated work alone.
 3. A visual or copy request doesn't authorize a new framework, backend, analytics
@@ -23,6 +24,21 @@ published, which data file owns which copy, wording that must stay verbatim. -->
 
 - `src/_data/business.json` owns the business name, contact details, and social links.
 - `src/_data/metadata.json` owns the site title, description, and language.
+
+## Where each kind of request goes
+
+| Request | Change | Then check |
+|---|---|---|
+| Business name, phone, email, address, social links | `src/_data/business.json` | `npm run check` |
+| Site title, description, language | `src/_data/metadata.json` | `npm run check` |
+| Copy on an existing page | the page's data file or CMS collection; the `.njk` only if the copy isn't client-editable yet | `npm run check`; if it should be client-editable, add it to `.pages.yml` |
+| Colors, fonts, spacing | `src/_includes/css/variables.scss` and [DESIGN.md](documentation/DESIGN.md) together | contrast recorded in DESIGN.md; `npm run check`; view phone and desktop widths |
+| New page | see "Adding a new page" below | `npm run check` |
+| Navigation | `src/_data/navigation.json` | `npm run check` |
+| Images | originals in `src/_includes/img/`; markup per "Code style" | `npm run check` (size budgets); don't optimize locally |
+| New CMS field or collection | `.pages.yml` and [CMS-GUIDE.md](documentation/CMS-GUIDE.md) | edit it once in Pages CMS on a branch |
+| Form, booking, store, sign-ups | stop: triage it with [METHODOLOGY.md](documentation/METHODOLOGY.md#2-triage-into-a-template-tier) and ask first | |
+| Build, deploy, caching | [DEVELOPMENT.md](documentation/DEVELOPMENT.md) | `npm run check`; after merge, the live-site verify step |
 
 ## Commands
 

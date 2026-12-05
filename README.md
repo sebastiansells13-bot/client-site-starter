@@ -15,6 +15,7 @@ generalized for repeat client work rather than one specific site.
 | Task | Guide |
 |---|---|
 | Turn a client request into a site | [Methodology](documentation/METHODOLOGY.md) and the [intake worksheet](documentation/INTAKE-WORKSHEET.md) |
+| Set the look: palette, type, contrast | [Design direction](documentation/DESIGN.md) |
 | Create a new client repo from this one | [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-new-client-site-from-this-template) |
 | Understand the build, media pipeline, or deploy | [Development](documentation/DEVELOPMENT.md) |
 | Run or extend the checks | [Testing](documentation/TESTING.md) |

@@ -39,9 +39,15 @@ worksheet, switch Pages to GitHub Actions, and record the client's non-negotiabl
 (content that must never be published, which data file owns which copy) in `AGENTS.md`.
 The build refuses to pass while the starter's placeholders are still in place.
 
-## 4. Build phase
+## 4. Design direction and build
 
-Populate the template from worksheet answers into **content files** (`src/_data/`,
+Before theming, fill in [DESIGN.md](DESIGN.md) from the worksheet's brand and look-and-feel
+answers: a one-line direction, the source material, then a palette and type pairing whose
+contrast is measured and recorded. Theme `src/_includes/css/variables.scss` from it, with
+each token commented with its source. The `*-example` repos are style references for this
+step, not starting points.
+
+Then populate the template from worksheet answers into **content files** (`src/_data/`,
 Markdown posts, CMS collections) — not hardcoded HTML — so the CMS handoff in the next
 step works for free instead of requiring a rebuild.
 
