@@ -45,6 +45,21 @@ map directly to `src/_data/business.json` and the triage table in [METHODOLOGY.m
 - [ ] Fonts
 - [ ] None of the above — needs design
 
+## Look and feel (→ [DESIGN.md](DESIGN.md))
+
+- Who is the site mainly for? What should they do after visiting?
+- Three words for how the business should feel:
+- What should it *not* look like (competitors, styles, clichés to avoid)?
+- Places, materials, or textures that feel like the business (the shop floor, the
+  neighbourhood, the landscape, the product itself):
+- Existing material we can draw from — attach or link:
+  - [ ] Flyers, menus, or other print
+  - [ ] Instagram / Facebook graphics
+  - [ ] Signage, storefront, or interior photos
+  - [ ] Product or team photos the client owns
+- Part of a franchise or parent brand? If so, which logos or brand assets are you
+  licensed to use on your own site?
+
 ## Domain & hosting
 
 - Do they already own a domain? What is it?

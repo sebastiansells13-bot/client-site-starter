@@ -54,7 +54,9 @@ produced. If it fails, the site is still serving the previous version.
    `src/_data/metadata.json`, and `CNAME` (the client's domain)
 3. Fill in `src/_data/business.json` from the client's
    [intake worksheet](documentation/INTAKE-WORKSHEET.md)
-4. Replace placeholder images/favicons under `src/_includes/`
+4. Fill in [DESIGN.md](documentation/DESIGN.md) from the worksheet, then theme
+   `src/_includes/css/variables.scss` to match it, and replace placeholder
+   images/favicons under `src/_includes/`
 5. Update `AGENTS.md` (site-specific rules) and the CMS guide for anything client-specific
 6. In the new repo's **Settings → Pages**, choose **GitHub Actions** as the source, and
    set the custom domain to match `CNAME`
