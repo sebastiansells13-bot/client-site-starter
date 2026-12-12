@@ -31,7 +31,7 @@
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^10.1.0",
     "rimraf": "^6.1.4",
-    "sass": "^1.108.2",
+    "sass": "^1.109.0",
     "sharp": "^0.35.6"
   },
   "engines": {
