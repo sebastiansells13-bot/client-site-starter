@@ -4,6 +4,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    assignees:
+      - "sebastiansells13-bot"
     open-pull-requests-limit: 5
     groups:
       eleventy:
@@ -22,3 +24,5 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    assignees:
+      - "sebastiansells13-bot"
