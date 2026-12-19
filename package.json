@@ -24,14 +24,14 @@
     "@11ty/eleventy-navigation": "^1.0.5",
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@quasibit/eleventy-plugin-sitemap": "^2.2.0",
     "cross-env": "^10.1.0",
     "luxon": "^3.5.0",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^10.1.0",
-    "rimraf": "^6.1.4",
-    "sass": "^1.108.2",
+    "rimraf": "^6.1.5",
+    "sass": "^1.109.0",
     "sharp": "^0.35.6"
   },
   "engines": {
