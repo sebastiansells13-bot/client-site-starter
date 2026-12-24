@@ -70,6 +70,55 @@ test("imageSize reads dimensions of local images and ignores everything else", a
   }
 });
 
+test("imageSize uses the upright size of a photo stored sideways", async () => {
+  const sideways = await sharp(await png(40, 30)).withMetadata({ orientation: 6 }).jpeg().toBuffer();
+  const root = await fakeSite({ "src/_includes/img/a.jpg": sideways });
+  try {
+    assert.equal(await imageSize("/img/a.jpg", path.join(root, "src/_includes")), 'width="30" height="40"');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a full-size phone photo passes the build and is published small", async () => {
+  // Random noise barely compresses, so this is well over the 5 MB budget.
+  const noise = { type: "gaussian", mean: 128, sigma: 60 };
+  const photo = await sharp({ create: { width: 3000, height: 4000, channels: 3, noise } }).jpeg({ quality: 95 }).toBuffer();
+  assert.ok(photo.length > 5 * 1024 * 1024);
+  const root = await fakeSite({
+    "docs/index.html": page('<h1>x</h1><img src="/img/a.jpg">'),
+    "docs/img/a.jpg": photo,
+  });
+  try {
+    const before = await runScript("check-publish.mjs", root);
+    assert.equal(before.code, 0, before.output);
+    const optimized = await runScript("optimize-media.mjs", root, { MEDIA_ALLOW_LOCAL: "1" });
+    assert.equal(optimized.code, 0, optimized.output);
+    const after = await runScript("check-publish.mjs", root, { EXPECT_FINGERPRINTED_MEDIA: "true" });
+    assert.equal(after.code, 0, after.output);
+
+    const [name] = await readdir(path.join(root, "docs/assets/img"));
+    const { width, height } = await sharp(path.join(root, "docs/assets/img", name)).metadata();
+    assert.deepEqual([width, height], [1200, 1600]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("check-publish still rejects an oversized published file", async () => {
+  const root = await fakeSite({
+    "docs/index.html": page("<h1>x</h1>"),
+    "docs/assets/img/a.gif": Buffer.alloc(6 * 1024 * 1024),
+  });
+  try {
+    const result = await runScript("check-publish.mjs", root, { EXPECT_FINGERPRINTED_MEDIA: "true" });
+    assert.notEqual(result.code, 0);
+    assert.match(result.output, /a\.gif is 6\.0 MB/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("optimize-media fingerprints referenced media and drops the rest", async () => {
   const root = await fakeSite({
     "docs/index.html": page('<h1>x</h1><img src="/site/img/team/a.png"><a href="https://other.test/b.png">b</a>'),

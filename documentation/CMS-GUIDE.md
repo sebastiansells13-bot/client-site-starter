@@ -29,8 +29,8 @@ don't see it right away.
 ## 4. Images
 
 - Use the **Image** field's upload button rather than pasting a URL
-- Keep photos under ~500KB where possible — the site automatically compresses
-  images further at publish time, but smaller originals publish faster
+- Photos straight from a phone are fine. The site makes a smaller, compressed copy
+  when it publishes
 - Landscape (wider than tall) photos work best for cover/hero images
 
 ## 5. Getting help
