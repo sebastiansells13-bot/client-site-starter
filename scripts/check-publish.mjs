@@ -3,7 +3,8 @@
 // Runs after `npm run build` (locally) or `npm run build:ci` (GitHub Actions).
 //
 // Checks every page for the basics search engines and screen readers need,
-// every local link/asset for a matching file, asset size budgets, and — in
+// every local link/asset for a matching file, that the picture shown when a page
+// is shared (og:image) exists on this site, asset size budgets, and — in
 // client repos — that template placeholders were replaced before launch.
 //
 // Budgets can be raised per site with env vars if a client genuinely needs it:
@@ -85,6 +86,31 @@ async function checkLocalReferences(file, html) {
   }
 }
 
+// A broken share picture is invisible on the page itself: it only shows up as a
+// blank preview once someone texts or posts the link. og:image must be a full
+// address, so the link check above never sees it. Pages without one are fine.
+// Idea from fronteras-website's scripts/validate-performance.mjs.
+async function checkShareImage(file, html) {
+  const page = path.relative(OUTPUT_DIR, file);
+  const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`, "i"))?.[1].replaceAll("&amp;", "&");
+  const tags = html.match(/<(?:meta|link)\b[^>]*>/gi) || [];
+  const canonical = tags.filter((tag) => attr(tag, "rel") === "canonical").map((tag) => attr(tag, "href"))[0];
+
+  for (const tag of tags.filter((t) => (attr(t, "property") || attr(t, "name")) === "og:image")) {
+    const value = attr(tag, "content");
+    if (!URL.canParse(value)) {
+      fail(`${page}: og:image must be a full https:// address, found "${value ?? ""}"`);
+      continue;
+    }
+    // Pictures hosted elsewhere can't be checked against the build.
+    if (!URL.canParse(canonical) || new URL(value).origin !== new URL(canonical).origin) continue;
+    // A preview built under a prefix may already use the final domain's addresses.
+    const { pathname } = new URL(value);
+    const local = pathname.startsWith(PATH_PREFIX) ? pathname : `${PATH_PREFIX}${pathname.slice(1)}`;
+    if (!(await resolveLocal(local))) fail(`${page}: og:image points to a missing file, ${value}`);
+  }
+}
+
 // In a client repo (anything not named client-site-starter), the starter's
 // placeholder values must be replaced before the site goes live.
 async function checkPlaceholders() {
@@ -120,6 +146,7 @@ async function main() {
     const html = await readFile(file, "utf8");
     checkPageBasics(file, html);
     await checkLocalReferences(file, html);
+    await checkShareImage(file, html);
   }
 
   for (const file of files) {

@@ -21,6 +21,7 @@ Add a test here when you change a script in `scripts/` or `lib/`.
 - every page has a `lang`, a viewport tag, a non-empty `<title>` and meta description,
   and exactly one `<h1>`;
 - every root-relative link and asset resolves to a built file;
+- if a page sets a share picture (`og:image`), it's a full address and the file exists;
 - no file is over 5 MB and the CSS is under 30 KB gzipped (`FILE_BUDGET_MB` and
   `CSS_BUDGET_KB` raise these for a site that genuinely needs it — say why in the commit).
   Originals in `docs/img/` are exempt until CI has optimized them, so a full-size phone
