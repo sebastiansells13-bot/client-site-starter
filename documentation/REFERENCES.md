@@ -8,7 +8,11 @@ Last reviewed: 2026-12-31 (all 52 public repos).
 
 **Check the license before copying code.** "MIT" below means the repo has an MIT license
 file: keep its copyright notice with anything you copy. "No license" means the repo has no
-license file, so read it for ideas and ask the owner before reusing its code.
+license file. On 2026-12-31 the owner gave this template's maintainer permission to reuse
+code from six of them: `fronteras-website`, `github-repo-scan`, `dust-wave-microcinema`,
+`dust-wave-opportunity-radar`, `agents` and `dust-wave-installer`. Say where the code came
+from when you copy it, and don't label it MIT. Fonts, submodules and other third-party parts
+inside them keep their own licenses. For any other repo marked "No license", ask first.
 
 ## Static sites like ours
 

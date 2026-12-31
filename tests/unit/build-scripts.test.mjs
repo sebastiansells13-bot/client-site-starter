@@ -213,6 +213,27 @@ test("check-publish reports missing basics, broken links and raw media", async (
   }
 });
 
+test("check-publish catches a share picture that isn't there", async () => {
+  const share = (image) => page(
+    `<h1>x</h1><link rel="canonical" href="https://acme.test/"><meta property="og:image" content="${image}">`,
+  );
+  const check = async (image) => {
+    const root = await fakeSite({ "docs/index.html": share(image), "docs/img/a b.png": "x" });
+    try {
+      return await runScript("check-publish.mjs", root);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  };
+  const [good, elsewhere, missing, relative] = await Promise.all(
+    ["https://acme.test/img/a%20b.png", "https://cdn.test/x.png", "https://acme.test/img/gone.png", "/img/a b.png"].map(check),
+  );
+  assert.equal(good.code, 0, good.output);
+  assert.equal(elsewhere.code, 0, elsewhere.output);
+  assert.match(missing.output, /og:image points to a missing file, https:\/\/acme\.test\/img\/gone\.png/);
+  assert.match(relative.output, /og:image must be a full https/);
+});
+
 test("check-publish flags starter placeholders only in client repos", async () => {
   const files = {
     "docs/index.html": page("<h1>Home</h1>"),
