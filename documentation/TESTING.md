@@ -27,8 +27,8 @@ Add a test here when you change a script in `scripts/` or `lib/`.
   Originals in `docs/img/` are exempt until CI has optimized them, so a full-size phone
   photo from the CMS doesn't block a deploy;
 - in a client repo (any package name other than `client-site-starter`), the starter's
-  placeholders are gone: `example.com` in the sitemap, "Client Business Name", and
-  "Client Site Starter".
+  placeholders are gone: `example.com` in the sitemap, robots.txt and feed, "Client Business
+  Name", and "Client Site Starter".
 
 In CI, `build:ci` runs it again with `EXPECT_FINGERPRINTED_MEDIA=true`, which also
 requires every image and video reference to point at a content-hashed `/assets/img/` file.
@@ -41,6 +41,8 @@ page in `docs/sitemap.xml` plus the 404 page, so new pages are covered automatic
 - **Accessibility:** axe-core WCAG 2.0/2.1/2.2 A and AA rules at 1440px and 390px,
   with reduced motion.
 - **Mobile layout:** no sideways scrolling at 320, 375, 390, 768, 1024, 1440 and 1920px.
+- **Search basics:** no two pages (blog posts aside) share a meta description, and once `url` is set in
+  `metadata.json`, every page's canonical link matches its sitemap address.
 - **Errors:** no uncaught script errors and no failed requests to the site itself.
 
 Failures in CI upload `test-results/` (screenshots and traces) as a workflow artifact.

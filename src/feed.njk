@@ -3,22 +3,21 @@ permalink: /feed.xml
 eleventyExcludeFromCollections: true
 ---
 {%- set metaTitle = business.name or metadata.title -%}
-{%- set absolutePostUrl = "https://example.com" -%}
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{ metaTitle }}</title>
   <subtitle>{{ business.tagline or metadata.description }}</subtitle>
-  <link href="{{ absolutePostUrl }}/feed.xml" rel="self"/>
-  <link href="{{ absolutePostUrl }}/"/>
+  <link href="{{ "/feed.xml" | htmlBaseUrl(metadata.url) }}" rel="self"/>
+  <link href="{{ "/" | htmlBaseUrl(metadata.url) }}"/>
   <updated>{{ collections.posts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
-  <id>{{ absolutePostUrl }}/</id>
+  <id>{{ "/" | htmlBaseUrl(metadata.url) }}</id>
   {%- for post in collections.posts | reverse %}
   <entry>
     <title>{{ post.data.title }}</title>
-    <link href="{{ absolutePostUrl }}{{ post.url }}"/>
+    <link href="{{ post.url | htmlBaseUrl(metadata.url) }}"/>
     <updated>{{ post.date | dateToRfc3339 }}</updated>
-    <id>{{ absolutePostUrl }}{{ post.url }}</id>
-    <content type="html">{{ post.templateContent | escape }}</content>
+    <id>{{ post.url | htmlBaseUrl(metadata.url) }}</id>
+    <content type="html">{{ post.content | transformWithHtmlBase(metadata.url, post.url) | escape }}</content>
   </entry>
   {%- endfor %}
 </feed>

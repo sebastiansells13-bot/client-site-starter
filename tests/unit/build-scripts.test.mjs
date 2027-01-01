@@ -238,6 +238,8 @@ test("check-publish flags starter placeholders only in client repos", async () =
   const files = {
     "docs/index.html": page("<h1>Home</h1>"),
     "docs/sitemap.xml": "<urlset><url><loc>https://example.com/</loc></url></urlset>",
+    "docs/robots.txt": "Sitemap: https://example.com/sitemap.xml",
+    "docs/feed.xml": "<feed><id>https://example.com/</id></feed>",
     "src/_data/business.json": JSON.stringify({ name: "Client Business Name" }),
     "src/_data/metadata.json": JSON.stringify({ title: "Client Site Starter" }),
   };
@@ -247,7 +249,9 @@ test("check-publish flags starter placeholders only in client repos", async () =
     assert.equal((await runScript("check-publish.mjs", starter)).code, 0);
     const result = await runScript("check-publish.mjs", client);
     assert.notEqual(result.code, 0);
-    assert.match(result.output, /example\.com/);
+    for (const file of ["sitemap.xml", "robots.txt", "feed.xml"]) {
+      assert.ok(result.output.includes(`${file} still uses https://example.com`), file);
+    }
     assert.match(result.output, /placeholder business name/);
     assert.match(result.output, /placeholder title/);
   } finally {

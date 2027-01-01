@@ -117,9 +117,11 @@ async function checkPlaceholders() {
   const pkg = JSON.parse(await readFile("package.json", "utf8"));
   if (pkg.name === "client-site-starter") return;
 
-  const sitemap = await readFile(path.join(OUTPUT_DIR, "sitemap.xml"), "utf8").catch(() => "");
-  if (sitemap.includes("https://example.com")) {
-    fail("sitemap.xml still uses https://example.com — set the hostname in eleventy.config.cjs");
+  for (const file of ["sitemap.xml", "robots.txt", "feed.xml"]) {
+    const text = await readFile(path.join(OUTPUT_DIR, file), "utf8").catch(() => "");
+    if (text.includes("https://example.com")) {
+      fail(`${file} still uses https://example.com — set url in src/_data/metadata.json`);
+    }
   }
 
   const business = JSON.parse(await readFile("src/_data/business.json", "utf8"));

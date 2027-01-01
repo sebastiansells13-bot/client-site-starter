@@ -50,13 +50,16 @@ produced. If it fails, the site is still serving the previous version.
 ## Adding a new client site from this template
 
 1. On GitHub, **Use this template → Create a new repository**, named for the client
-2. Update `package.json` name, the sitemap `hostname` in `eleventy.config.cjs`,
-   `src/_data/metadata.json`, and `CNAME` (the client's domain)
+2. Update `package.json` name, `src/_data/metadata.json` (including `url`, the client's
+   `https://` domain, which the sitemap, robots.txt, feed and canonical links use), and
+   `CNAME` (the same domain)
 3. Fill in `src/_data/business.json` from the client's
    [intake worksheet](documentation/INTAKE-WORKSHEET.md)
 4. Fill in [DESIGN.md](documentation/DESIGN.md) from the worksheet, then theme
    `src/_includes/css/variables.scss` to match it, and replace placeholder
-   images/favicons under `src/_includes/`
+   images/favicons under `src/_includes/`. Add a 1200×630 JPG or PNG to
+   `src/_includes/img/` and set it as `shareImage` in `metadata.json` (for example
+   `/img/share.jpg`), so shared links show a picture
 5. Update `AGENTS.md` (site-specific rules) and the CMS guide for anything client-specific
 6. In the new repo's **Settings → Pages**, choose **GitHub Actions** as the source, and
    set the custom domain to match `CNAME`
@@ -64,4 +67,4 @@ produced. If it fails, the site is still serving the previous version.
    site sits behind Cloudflare (see [DEVELOPMENT.md](documentation/DEVELOPMENT.md#cloudflare))
 
 Until steps 2–3 are done the publish guard fails the build on purpose, so a client site
-can't go live with the starter's placeholder name or `example.com` sitemap.
+can't go live with the starter's placeholder name or `example.com` addresses.

@@ -23,14 +23,15 @@ Keep it up to date as the site diverges from the template.
 published, which data file owns which copy, wording that must stay verbatim. -->
 
 - `src/_data/business.json` owns the business name, contact details, and social links.
-- `src/_data/metadata.json` owns the site title, description, and language.
+- `src/_data/metadata.json` owns the site title, description, language, web
+  address (`url`, no trailing slash) and the picture shown when a page is shared (`shareImage`).
 
 ## Where each kind of request goes
 
 | Request | Change | Then check |
 |---|---|---|
 | Business name, phone, email, address, social links | `src/_data/business.json` | `npm run check` |
-| Site title, description, language | `src/_data/metadata.json` | `npm run check` |
+| Site title, description, language, web address, share picture | `src/_data/metadata.json` | `npm run check` |
 | Copy on an existing page | the page's data file or CMS collection; the `.njk` only if the copy isn't client-editable yet | `npm run check`; if it should be client-editable, add it to `.pages.yml` |
 | Colors, fonts, spacing | `src/_includes/css/variables.scss` and [DESIGN.md](documentation/DESIGN.md) together | contrast recorded in DESIGN.md; `npm run check`; view phone and desktop widths |
 | New page | see "Adding a new page" below | `npm run check` |
@@ -71,8 +72,8 @@ published, which data file owns which copy, wording that must stay verbatim. -->
 
 ## Adding a new page
 
-1. Create `src/<page-name>.njk` with front matter `layout: layouts/page.njk` and exactly
-   one `<h1>`
+1. Create `src/<page-name>.njk` with front matter `layout: layouts/page.njk`, its own
+   `title` and `description` (search engines show both), and exactly one `<h1>`
 2. Add it to `src/_data/navigation.json` if it belongs in the nav
 3. If the client should be able to edit its content, add a matching entry to `.pages.yml`
    and document it in the CMS guide

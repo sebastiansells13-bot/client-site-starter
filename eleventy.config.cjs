@@ -8,6 +8,7 @@ const markdownItAnchor = require("markdown-it-anchor");
 const sitemap = require("@quasibit/eleventy-plugin-sitemap");
 const { HtmlBasePlugin } = require("@11ty/eleventy");
 const { imageSize } = require("./lib/image-size.cjs");
+const metadata = require("./src/_data/metadata.json");
 
 const isProduction = process.env.ELEVENTY_ENV === "production";
 const outputDirectory = isProduction ? "docs" : "dev";
@@ -38,8 +39,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginNavigation);
   eleventyConfig.addPlugin(sitemap, {
     sitemap: {
-      // Set this to the client's real production domain before launch.
-      hostname: "https://example.com",
+      // Set `url` in src/_data/metadata.json to the client's real domain before launch.
+      hostname: metadata.url,
     },
   });
 
@@ -60,6 +61,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("htmlDateString", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("yyyy-LL-dd")
   );
+
+  // "(575) 555-0100" → "tel:5755550100". Keeps a leading + for country codes.
+  eleventyConfig.addFilter("telHref", (phone) => `tel:${String(phone).replace(/[^\d+]/g, "")}`);
 
   eleventyConfig.addFilter("head", (array, n) => {
     if (n < 0) return array.slice(n);
@@ -95,6 +99,11 @@ module.exports = function (eleventyConfig) {
     permalink: markdownItAnchor.permalink.headerLink({ class: "direct-link", symbol: "#" }),
   });
   eleventyConfig.setLibrary("md", markdownLibrary);
+
+  // Pages CMS saves rich-text fields as Markdown, in JSON files too. Use
+  // `{{ value | markdown | safe }}` inside a <div>, since it outputs its own <p>.
+  const richText = markdownIt({ html: true, breaks: true, linkify: true });
+  eleventyConfig.addFilter("markdown", (value) => richText.render(String(value ?? "")));
 
   // `<img src="{{ src }}" {% imageSize src %}>` → width/height attributes.
   eleventyConfig.addAsyncShortcode("imageSize", (src) => imageSize(src));

@@ -2,6 +2,8 @@
 layout: layouts/page.njk
 title: About
 permalink: /about/
+eleventyComputed:
+  description: "About {{ business.name | safe }}. {{ business.tagline | safe }}"
 ---
 <div class="wrapper">
   <h1>About {{ business.name }}</h1>
@@ -15,7 +17,7 @@ permalink: /about/
       {% if member.photo %}<img src="{{ member.photo }}" alt="{{ member.name }}" {% imageSize member.photo %} loading="lazy" decoding="async">{% endif %}
       <h3>{{ member.name }}</h3>
       <p><em>{{ member.role }}</em></p>
-      <p>{{ member.bio | safe }}</p>
+      <div>{{ member.bio | markdown | safe }}</div>
     </div>
     {% endfor %}
   </div>
