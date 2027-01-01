@@ -1,5 +1,7 @@
 {
   "title": "Client Site Starter",
   "description": "A starter website built from client-site-starter.",
-  "language": "en"
+  "language": "en",
+  "url": "https://example.com",
+  "shareImage": ""
 }

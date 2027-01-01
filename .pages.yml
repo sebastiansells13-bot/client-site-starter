@@ -67,7 +67,7 @@ content:
       - name: image
         label: Cover Image
         type: image
-        description: Main image for the post. Used as the hero image and for social sharing.
+        description: Optional. Shown at the top of the post.
         options:
           path: blog
 

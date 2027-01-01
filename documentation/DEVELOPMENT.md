@@ -44,11 +44,14 @@ output directories are ignored by Git.
   `index.<hash>.css` under `/assets/css/` (see `assetPaths` in the config).
 - **CMS:** Pages CMS, configured in [.pages.yml](../.pages.yml).
 - **Site data:** [business.json](../src/_data/business.json) (name, contact, social),
-  [metadata.json](../src/_data/metadata.json) (title, description, language),
+  [metadata.json](../src/_data/metadata.json) (title, description, language, web address, share picture),
   [navigation.json](../src/_data/navigation.json), plus `services.json` and `team.json`
   edited through the CMS.
 - **Images:** the `imageSize` shortcode ([lib/image-size.cjs](../lib/image-size.cjs))
   reads width/height from the original file so pages don't shift while images load.
+- **Rich text from the CMS:** Pages CMS saves rich-text fields as Markdown, including in
+  JSON data files. Print them with the `markdown` filter:
+  `<div>{{ value | markdown | safe }}</div>`.
 
 | Location | Purpose |
 |---|---|

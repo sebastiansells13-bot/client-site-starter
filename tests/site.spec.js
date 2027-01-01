@@ -19,6 +19,23 @@ const pages = [
 // Small phone → large desktop.
 const WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920];
 
+test("every page has its own description and a correct canonical link", async ({ page }) => {
+  const seen = new Map();
+  for (const [, address] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const pagePath = withPrefix(new URL(address).pathname);
+    await page.goto(pagePath);
+    // Clients write post descriptions in the CMS; a repeated one shouldn't block their deploy.
+    if (!pagePath.includes("/posts/")) {
+      const description = await page.locator('meta[name="description"]').getAttribute("content");
+      expect(seen.get(description), `${pagePath} shares its description with another page`).toBeUndefined();
+      seen.set(description, pagePath);
+    }
+    // The starter itself has no domain yet, so it leaves canonical links out.
+    if (address.startsWith("https://example.com")) continue;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", address);
+  }
+});
+
 for (const pagePath of pages) {
   test.describe(pagePath, () => {
     test("loads without script errors or broken local requests", async ({ page }) => {

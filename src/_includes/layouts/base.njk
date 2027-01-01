@@ -1,16 +1,34 @@
+{%- set pageTitle = (title + " · " if title else "") + (business.name or metadata.title) -%}
+{%- set pageDescription = description or business.tagline or metadata.description -%}
 <!doctype html>
 <html lang="{{ metadata.language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}{{ business.name or metadata.title }}</title>
-  <meta name="description" content="{{ description or business.tagline or metadata.description }}">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  {#- Addresses need the client's real domain, so they wait until metadata.url is set. -#}
+  {%- if page.url == "/404.html" %}
+  <meta name="robots" content="noindex">
+  {%- elif metadata.url != "https://example.com" %}
+  <link rel="canonical" href="{{ page.url | htmlBaseUrl(metadata.url) }}">
+  <meta property="og:url" content="{{ page.url | htmlBaseUrl(metadata.url) }}">
+  {%- endif %}
+  <meta property="og:type" content="{{ "article" if "posts" in (tags or []) else "website" }}">
+  <meta property="og:site_name" content="{{ business.name or metadata.title }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  {%- if metadata.shareImage %}
+  <meta property="og:image" content="{{ metadata.shareImage | htmlBaseUrl(metadata.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
   <link rel="stylesheet" href="{{ assetPaths.stylesheet }}">
   {% if collections %}<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ business.name }}">{% endif %}
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   {% include "components/header.njk" %}
-  <main>
+  <main id="main" tabindex="-1">
     {{ content | safe }}
   </main>
   {% include "components/footer.njk" %}

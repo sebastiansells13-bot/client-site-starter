@@ -13,8 +13,8 @@ eleventyNavigation:
 <section class="services-grid wrapper">
   {% for service in services.list %}
   <div class="service-card">
-    <h3>{{ service.title }}</h3>
-    <p>{{ service.description }}</p>
+    <h2>{{ service.title }}</h2>
+    <div>{{ service.description | markdown | safe }}</div>
   </div>
   {% endfor %}
 </section>

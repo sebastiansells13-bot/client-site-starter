@@ -34,6 +34,10 @@
     &.is-active {
       color: $color-accent;
     }
+
+    &.is-active {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -53,7 +57,7 @@
 }
 
 .hero {
-  padding: 4rem 0;
+  padding-block: 4rem;
   text-align: center;
 
   h1 {
@@ -71,7 +75,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 2rem;
-  padding: 2rem 0 4rem;
+  padding-block: 2rem 4rem;
 }
 
 .service-card {
@@ -80,8 +84,10 @@
   border-radius: 0.5rem;
   padding: 1.5rem;
 
+  h2,
   h3 {
     margin-top: 0;
+    font-size: 1.17rem;
   }
 }
 
@@ -101,7 +107,7 @@
 }
 
 .contact-details {
-  padding: 2rem 0 4rem;
+  padding-block: 2rem 4rem;
 
   dt {
     font-weight: 700;

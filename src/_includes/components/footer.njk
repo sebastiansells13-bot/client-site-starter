@@ -3,7 +3,12 @@
     <span>&copy; {% year %} {{ business.name or metadata.title }}</span>
     <span>
       {% if business.email %}<a href="mailto:{{ business.email }}">{{ business.email }}</a>{% endif %}
-      {% if business.phone %} · {{ business.phone }}{% endif %}
+      {% if business.phone %} {% if business.email %}· {% endif %}<a href="{{ business.phone | telHref }}">{{ business.phone }}</a>{% endif %}
+    </span>
+    <span>
+      {% if business.social.instagram %}<a href="{{ business.social.instagram }}">Instagram</a>{% endif %}
+      {% if business.social.facebook %}<a href="{{ business.social.facebook }}">Facebook</a>{% endif %}
+      {% if business.social.linkedin %}<a href="{{ business.social.linkedin }}">LinkedIn</a>{% endif %}
     </span>
   </div>
 </footer>

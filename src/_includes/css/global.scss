@@ -37,3 +37,17 @@ h3 {
   font-family: $font-heading;
   line-height: 1.2;
 }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  background: $color-accent;
+  color: $color-on-accent;
+
+  &:focus {
+    top: 1rem;
+  }
+}

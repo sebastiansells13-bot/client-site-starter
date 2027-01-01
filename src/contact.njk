@@ -2,6 +2,8 @@
 layout: layouts/page.njk
 title: Contact
 permalink: /contact/
+eleventyComputed:
+  description: "How to contact {{ business.name | safe }}. {{ business.tagline | safe }}"
 ---
 <div class="wrapper">
   <h1>Contact</h1>
@@ -9,7 +11,7 @@ permalink: /contact/
 <dl class="contact-details wrapper">
   {% if business.phone %}
   <dt>Phone</dt>
-  <dd><a href="tel:{{ business.phone }}">{{ business.phone }}</a></dd>
+  <dd><a href="{{ business.phone | telHref }}">{{ business.phone }}</a></dd>
   {% endif %}
   {% if business.email %}
   <dt>Email</dt>
@@ -21,7 +23,7 @@ permalink: /contact/
   {% endif %}
 </dl>
 
-<!--
+{#
   Swap this comment for a real form once you've picked a backend per
   METHODOLOGY.md. GitHub Pages can't receive form posts itself, so an
   inbox-only form goes to Formspree (replace YOUR_FORM_ID). It works without
@@ -33,4 +35,4 @@ permalink: /contact/
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
     <button type="submit">Send</button>
   </form>
--->
+#}
